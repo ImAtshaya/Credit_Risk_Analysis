@@ -6,7 +6,11 @@ SQL analysis was performed using MySQL to explore historical loan application re
 
 The cleaned dataset was imported into the MySQL database `credit_risk_analysis`, using the table `loan_applications`.
 
-A total of 20 SQL queries were developed and executed to analyse customer counts, application status, contract types, client types, portfolios, distribution channels, yield groups, payment methods and financial amounts.
+A total of 20 SQL queries were developed and executed to analyse application records, status, contract types, client types, financial amounts, product combinations, payment methods and seller industries.
+
+All 20 predefined queries were also tested successfully through the Streamlit SQL Query Explorer.
+
+**Important:** This analysis describes historical loan application decisions. It does not measure actual loan repayment behaviour or customer default risk.
 
 ## 2. Database Overview
 
@@ -17,20 +21,50 @@ A total of 20 SQL queries were developed and executed to analyse customer counts
 | Total records | 49,896 |
 | Total columns | 36 |
 | Unique customer IDs | 44,471 |
-| SQL queries executed | 20 |
+| SQL queries developed | 20 |
+| SQL queries executed successfully | 20 |
 
-The database contains the cleaned loan application dataset used in the project.
+The database contains the cleaned loan application dataset used throughout the project.
 
-## 3. Overall Application Analysis
+## 3. GUVI SQL Query Coverage
 
-### 3.1 Total Applications and Customers
+The following 20 analytical questions were implemented using MySQL.
+
+| Query | Analysis |
+|---:|---|
+| 1 | Retrieve all records from the loan application table |
+| 2 | Display application records with contract type and status |
+| 3 | Retrieve approved applications |
+| 4 | Retrieve refused applications |
+| 5 | Retrieve applications belonging to repeater clients |
+| 6 | Calculate the total number of applications |
+| 7 | Calculate the total credit amount |
+| 8 | Calculate the average application amount |
+| 9 | Count applications by contract status |
+| 10 | Calculate average annuity by contract type |
+| 11 | Retrieve applications with credit amounts above 500,000 |
+| 12 | Retrieve applications with down payments above 50,000 |
+| 13 | Count applications by client type |
+| 14 | Calculate average credit amount by contract status |
+| 15 | Identify the top five product combinations by application count |
+| 16 | Calculate total credit amounts for approved and refused applications |
+| 17 | Identify the top three contract types by average credit amount |
+| 18 | Calculate total application amount by payment type |
+| 19 | Identify the top five seller industries by total credit amount |
+| 20 | Calculate approval percentage by contract type |
+
+The actual database table name, `loan_applications`, was used in place of the generic table name in the assignment.
+
+## 4. Overall Application Analysis
+
+### 4.1 Total Applications and Customers
 
 - Total applications: 49,896
 - Unique customers: 44,471
 
 The number of applications is higher than the number of unique customers, indicating that some customers have multiple application records.
 
-### 3.2 Application Status Distribution
+### 4.2 Application Status Distribution
 
 | Application Status | Applications |
 |---|---:|
@@ -46,9 +80,9 @@ Refused applications account for approximately 17.33%.
 
 Canceled applications account for approximately 17.04%, while unused offers account for approximately 1.72%.
 
-## 4. Contract Type Analysis
+## 5. Contract Type Analysis
 
-### 4.1 Application Count by Contract Type
+### 5.1 Application Count by Contract Type
 
 | Contract Type | Applications |
 |---|---:|
@@ -59,7 +93,7 @@ Canceled applications account for approximately 17.04%, while unused offers acco
 
 Consumer loans represent the largest contract category.
 
-### 4.2 Approval Rate by Contract Type
+### 5.2 Approval Rate by Contract Type
 
 | Contract Type | Approval Rate |
 |---|---:|
@@ -70,7 +104,7 @@ Consumer loans represent the largest contract category.
 
 Consumer loans recorded the highest approval rate among the main contract categories.
 
-### 4.3 Refusal Rate by Contract Type
+### 5.3 Refusal Rate by Contract Type
 
 | Contract Type | Refusal Rate |
 |---|---:|
@@ -81,9 +115,9 @@ Consumer loans recorded the highest approval rate among the main contract catego
 
 Revolving loans recorded the highest refusal rate among the main contract categories.
 
-## 5. Financial Analysis by Contract Type
+## 6. Financial Analysis by Contract Type
 
-### 5.1 Average Application Amount
+### 6.1 Average Application Amount
 
 | Contract Type | Average Application Amount |
 |---|---:|
@@ -92,7 +126,7 @@ Revolving loans recorded the highest refusal rate among the main contract catego
 | Consumer loans | 94,002.15 |
 | XNA | 0 |
 
-### 5.2 Average Credit Amount by Application Status
+### 6.2 Average Credit Amount by Application Status
 
 | Application Status | Average Credit Amount |
 |---|---:|
@@ -103,7 +137,7 @@ Revolving loans recorded the highest refusal rate among the main contract catego
 
 Refused applications recorded the highest average credit amount.
 
-### 5.3 Average Annuity by Contract Type
+### 6.3 Average Annuity by Contract Type
 
 | Contract Type | Average Annuity |
 |---|---:|
@@ -112,7 +146,7 @@ Refused applications recorded the highest average credit amount.
 | Consumer loans | 10,135.92 |
 | XNA | Not available |
 
-### 5.4 Average Goods Price by Contract Type
+### 6.4 Average Goods Price by Contract Type
 
 | Contract Type | Average Goods Price |
 |---|---:|
@@ -121,9 +155,9 @@ Refused applications recorded the highest average credit amount.
 | Consumer loans | 94,174.42 |
 | XNA | Not available |
 
-## 6. Client Type Analysis
+## 7. Client Type Analysis
 
-### 6.1 Approval Rate by Client Type
+### 7.1 Approval Rate by Client Type
 
 | Client Type | Total Applications | Approved | Approval Rate |
 |---|---:|---:|---:|
@@ -134,7 +168,7 @@ Refused applications recorded the highest average credit amount.
 
 New clients recorded the highest approval rate, while repeater clients represented the largest application group.
 
-### 6.2 Client Type by Application Status
+### 7.2 Client Type by Application Status
 
 | Client Type | Approved | Refused | Canceled | Unused Offer |
 |---|---:|---:|---:|---:|
@@ -143,7 +177,7 @@ New clients recorded the highest approval rate, while repeater clients represent
 | Repeater | 19,814 | 7,752 | 7,839 | 668 |
 | XNA | 17 | 12 | 27 | 1 |
 
-## 7. Portfolio Analysis
+## 8. Portfolio Analysis
 
 ### Approval Rate by Portfolio
 
@@ -159,7 +193,7 @@ POS recorded the highest approval rate among the listed portfolios.
 
 The Cars category contains only 14 applications, so its result should be interpreted cautiously.
 
-## 8. Distribution Channel Analysis
+## 9. Distribution Channel Analysis
 
 ### Approval Rate by Channel
 
@@ -178,7 +212,7 @@ Stone and Regional / Local recorded the highest observed approval rates.
 
 Credit and cash offices recorded the lowest approval rate among the listed channels.
 
-## 9. Yield Group Analysis
+## 10. Yield Group Analysis
 
 ### Approval Rate by Yield Group
 
@@ -192,9 +226,9 @@ Credit and cash offices recorded the lowest approval rate among the listed chann
 
 High and Middle yield groups recorded relatively higher approval rates.
 
-## 10. Payment Type Analysis
+## 11. Payment Type Analysis
 
-### 10.1 Approval Rate by Payment Type
+### 11.1 Approval Rate by Payment Type
 
 | Payment Type | Total Applications | Approved | Approval Rate |
 |---|---:|---:|---:|
@@ -203,7 +237,7 @@ High and Middle yield groups recorded relatively higher approval rates.
 | Cashless from employer | 35 | 23 | 65.71% |
 | XNA | 17,491 | 6,315 | 36.10% |
 
-### 10.2 Payment Type by Application Status
+### 11.2 Payment Type by Application Status
 
 | Payment Type | Approved | Refused | Canceled | Unused Offer |
 |---|---:|---:|---:|---:|
@@ -214,7 +248,7 @@ High and Middle yield groups recorded relatively higher approval rates.
 
 The payment-type analysis shows differences in application outcomes across payment categories.
 
-## 11. Application Amount by Client Type
+## 12. Application Amount by Client Type
 
 | Client Type | Average Application Amount | Total Applications |
 |---|---:|---:|
@@ -225,7 +259,7 @@ The payment-type analysis shows differences in application outcomes across payme
 
 Repeater clients recorded the highest average application amount.
 
-## 12. Credit Amount by Client Type
+## 13. Credit Amount by Client Type
 
 | Client Type | Average Credit Amount | Total Applications |
 |---|---:|---:|
@@ -236,7 +270,7 @@ Repeater clients recorded the highest average application amount.
 
 Repeater clients recorded the highest average credit amount among the listed client types.
 
-## 13. Overall Application Amount Summary
+## 14. Overall Application Amount Summary
 
 | Metric | Value |
 |---|---:|
@@ -246,7 +280,7 @@ Repeater clients recorded the highest average credit amount among the listed cli
 | Maximum application amount | 3,826,372.50 |
 | Total application amount | 8,442,879,580.53 |
 
-## 14. Key SQL Business Insights
+## 15. Key SQL Business Insights
 
 1. The dataset contains 49,896 applications from 44,471 unique customers.
 2. Approved applications represent approximately 63.90% of the records.
@@ -259,7 +293,7 @@ Repeater clients recorded the highest average credit amount among the listed cli
 9. Refused applications have the highest average credit amount among application statuses.
 10. Payment type categories show different application outcome distributions.
 
-## 15. Business Recommendations
+## 16. Business Recommendations
 
 - Investigate the reasons behind the lower observed approval rates for cash and revolving loan applications.
 - Review application patterns among different client types.
@@ -268,16 +302,34 @@ Repeater clients recorded the highest average credit amount among the listed cli
 - Consider sample sizes when comparing smaller categories.
 - Use verified repayment and default information for future credit-risk modelling.
 
-## 16. Limitations
+These recommendations are based on descriptive application patterns and do not establish causal relationships.
+
+## 17. Limitations
 
 1. Application status represents historical application outcomes, not actual repayment or default behaviour.
-2. Some categories have small sample sizes, which limits the reliability of their approval rates.
-3. XNA values require careful interpretation.
-4. The CSV and JSON datasets were combined using row indexes, without independent row-level identifier verification.
-5. Average values may be influenced by extreme financial amounts.
-6. The observed relationships do not establish causation.
+2. The dataset does not contain a verified repayment/default indicator.
+3. The supplied dataset does not contain the required age, income, education, occupation and employment fields for demographic analysis.
+4. Some categories have small sample sizes, which limits the reliability of their approval rates.
+5. XNA values require careful interpretation.
+6. The CSV and JSON datasets were combined using row indexes, without independent row-level identifier verification.
+7. Average values may be influenced by extreme financial amounts.
+8. The observed relationships do not establish causation.
 
-## 17. Conclusion
+## 18. SQL and Dashboard Testing
+
+The SQL analysis was integrated into the Streamlit application through the SQL Query Explorer.
+
+Testing performed:
+
+- MySQL database connection verified successfully.
+- The dashboard connected to the `loan_applications` table.
+- All 20 predefined SQL queries executed successfully through the SQL Query Explorer.
+- Query results were displayed in the dashboard.
+- Dashboard filters and analytical sections were reviewed.
+
+The SQL Query Explorer provides an interactive way to execute predefined analytical queries and inspect their results.
+
+## 19. Conclusion
 
 The SQL analysis provided structured insights into application outcomes, contract types, customer categories, portfolios, distribution channels, yield groups, payment types and financial amounts.
 

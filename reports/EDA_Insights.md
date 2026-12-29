@@ -20,9 +20,9 @@ The objective is to identify patterns in historical loan application decisions a
 | Total columns | 36 |
 | Unique customer IDs | 44,471 |
 
-The dataset was created by combining the supplied CSV and JSON datasets horizontally.
+The dataset was created by combining the supplied CSV and JSON datasets horizontally using their matching row indexes.
 
-**Data limitation:** The CSV and JSON datasets were combined using their matching row indexes. Independent row-level identifier verification was not available, so correct alignment is an assumption.
+**Data limitation:** Independent row-level identifier verification was not available, so correct alignment between the two sources is an assumption.
 
 ## 3. Univariate Analysis
 
@@ -30,13 +30,13 @@ Univariate analysis was performed to understand individual variable distribution
 
 The analysis covered:
 
-- Application status
-- Contract type
-- Client type
-- Portfolio type
-- Distribution channel
-- Yield group
-- Payment type
+- Application status.
+- Contract type.
+- Client type.
+- Portfolio type.
+- Distribution channel.
+- Yield group.
+- Payment type.
 - Financial variables such as application amount, credit amount and annuity.
 
 ### 3.1 Application Status
@@ -91,7 +91,7 @@ Bivariate analysis was performed to understand relationships between application
 | Cash loans | 42.85% |
 | XNA | 0% |
 
-Consumer loans recorded the highest approval rate among the listed contract types.
+Consumer loans recorded the highest observed approval rate among the listed contract types.
 
 ### 5.2 Approval Rate by Client Type
 
@@ -169,6 +169,8 @@ Refused applications recorded a higher average and median application amount tha
 
 Canceled applications had a very low average and median application amount.
 
+These differences describe application records and do not establish why applications were refused.
+
 ## 6. Multivariate Analysis
 
 Multivariate analysis was performed to examine relationships among multiple numerical variables.
@@ -200,29 +202,58 @@ Correlation indicates association between numerical variables. It does not estab
 7. Application amount and goods price have an extremely strong positive correlation.
 8. Financial variables contain potential outliers that should be considered in further analysis.
 
+These insights describe patterns in the available application data. They should not be interpreted as direct measures of customer repayment ability.
+
 ## 8. Business Recommendations
 
 Based on the observed application patterns:
 
 - Review the characteristics of cash and revolving loan applications to understand their comparatively lower approval rates.
-- Investigate the differences in application outcomes across client types.
+- Investigate differences in application outcomes across client types.
 - Examine channel-level performance while considering the number of applications in each channel.
-- Review high-value refused applications to understand the factors associated with refusal.
+- Review high-value refused applications to understand the characteristics associated with refusal.
 - Consider potential outliers carefully before using financial variables in future predictive modelling.
-- Conduct further analysis with verified repayment and default information before making credit-risk predictions.
+- Conduct further analysis with verified repayment and default information before making repayment-risk predictions.
+- Obtain suitable demographic and customer financial information before attempting age-wise, income-wise or employment-wise risk analysis.
 
 These recommendations are based on observed associations and should not be treated as proof of causal relationships.
 
-## 9. Limitations of the Analysis
+## 9. Data Availability and Analysis Limitations
 
-1. The dataset contains historical application outcomes, not actual repayment or default labels.
-2. The CSV and JSON datasets were combined using row indexes; independent row-level alignment verification was unavailable.
-3. Some categorical variables contain XNA or other special values.
-4. Some categories have very small sample sizes.
-5. Missing values remain in selected columns where filling them would not be appropriate.
-6. IQR outlier detection identifies potential extreme values but does not establish that those records are incorrect.
-7. Correlation does not imply causation.
-8. The analysis describes the supplied dataset and should not automatically be generalised to all loan applicants.
+### 9.1 Demographic and Employment Information
+
+The supplied combined dataset contains 36 columns but does not provide the required fields for the requested:
+
+- Age analysis.
+- Income analysis.
+- Education analysis.
+- Occupation analysis.
+- Employment analysis.
+
+These analyses could not be performed using the available dataset.
+
+### 9.2 Repayment and Default Information
+
+The available `NAME_CONTRACT_STATUS` column represents historical application decisions, such as Approved and Refused.
+
+It does not indicate whether a customer subsequently repaid a loan or experienced repayment difficulty.
+
+Therefore:
+
+- Actual repayment difficulty percentage cannot be calculated.
+- Verified default rates cannot be calculated.
+- Actual high-risk customer segments cannot be identified.
+- Application refusal patterns must not be treated as repayment defaults.
+
+### 9.3 Other Limitations
+
+1. The CSV and JSON datasets were combined using row indexes; independent row-level alignment verification was unavailable.
+2. Some categorical variables contain XNA or other special values.
+3. Some categories have very small sample sizes.
+4. Missing values remain in selected columns where filling them would not be appropriate.
+5. IQR outlier detection identifies potential extreme values but does not establish that those records are incorrect.
+6. Correlation does not imply causation.
+7. The analysis describes the supplied dataset and should not automatically be generalised to all loan applicants.
 
 ## 10. Conclusion
 
@@ -232,4 +263,4 @@ The analysis also identified potential outliers and strong correlations among fi
 
 These findings provide a foundation for SQL-based analysis and the interactive Streamlit dashboard developed as part of this Credit Risk Analysis project.
 
-However, actual repayment behaviour and loan default risk cannot be evaluated using application status alone. Further analysis would require verified repayment and default data.
+However, actual repayment behaviour, customer demographic patterns and loan default risk cannot be evaluated using the supplied application dataset alone. Further analysis would require verified repayment outcomes and suitable customer-level information.

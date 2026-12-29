@@ -6,7 +6,7 @@ This project analyses historical loan application data to identify patterns in a
 
 The project uses Python for data cleaning and Exploratory Data Analysis (EDA), MySQL for database storage and SQL analysis, and Streamlit for an interactive dashboard.
 
-**Important:** This project analyses historical loan application decisions. It does not predict actual loan repayment or default because a verified repayment/default target is not available in the supplied dataset.
+**Important:** This project analyses historical loan application decisions. It does not measure actual loan repayment behaviour or predict loan defaults because a verified repayment/default target is not available in the supplied dataset.
 
 ## Project Objectives
 
@@ -16,6 +16,7 @@ The project uses Python for data cleaning and Exploratory Data Analysis (EDA), M
 - Connect Python with a MySQL database.
 - Develop an interactive dashboard using Streamlit.
 - Present findings and business recommendations.
+- Communicate data limitations accurately.
 
 ## Technologies Used
 
@@ -63,22 +64,22 @@ Credit_Risk_Analysis/
 │   └── Project_Screenshots/
 │
 ├── app/
-│   ├── streamlit_app.py
-│   ├── .streamlit/
-│   │   └── secrets.toml
-│   └── .venv/
+│   └── streamlit_app.py
 │
+├── .gitignore
 └── README.md
 ```
 
+**Note:** The local MySQL credentials file (`app/.streamlit/secrets.toml`) and virtual environment (`app/.venv/`) are created locally and excluded from GitHub.
+
 ## Dataset Information
 
-The project uses two supplied datasets:
+The project uses two datasets supplied for the assignment:
 
 - CSV dataset containing 50,000 records and 18 columns.
 - JSON dataset containing 50,000 records and 18 columns.
 
-The datasets were combined horizontally using their row indexes.
+The datasets were combined horizontally using their matching row indexes.
 
 ### Final cleaned dataset
 
@@ -94,7 +95,7 @@ The cleaned dataset is stored at:
 
 `data/processed/loan_data_cleaned.csv`
 
-**Data alignment limitation:** The CSV and JSON sources were combined using matching row indexes. Independent row-level identifier verification was not available.
+**Data alignment limitation:** The CSV and JSON sources were combined using matching row indexes. Independent row-level identifier verification was not available, so correct alignment is an assumption.
 
 ## Data Cleaning
 
@@ -105,20 +106,20 @@ The following cleaning operations were performed:
 - Replaced `SELLERPLACE_AREA = -1` with a missing value.
 - Filled missing `NAME_TYPE_SUITE` values with `Not provided`.
 - Filled missing `PRODUCT_COMBINATION` values with `Not recorded`.
-- Retained other missing values where appropriate.
-- Preserved categorical codes such as XNA and XAP.
+- Retained other missing values where automatic imputation was not justified.
+- Preserved categorical codes such as XNA and XAP for analysis.
 
 ## Exploratory Data Analysis
 
 EDA covered:
 
-- Univariate analysis
-- Categorical and numerical distributions
-- Potential outlier identification using IQR
-- Bivariate analysis
-- Multivariate analysis
-- Correlation analysis
-- Application outcome comparisons
+- Univariate analysis.
+- Categorical and numerical distributions.
+- Potential outlier identification using the IQR method.
+- Bivariate analysis.
+- Multivariate analysis.
+- Correlation analysis.
+- Application outcome comparisons.
 
 ### Selected findings
 
@@ -130,6 +131,8 @@ EDA covered:
 - New client approval rate: 93.70%.
 - POS portfolio approval rate: 90.46%.
 
+These are descriptive findings from the supplied application records.
+
 See `reports/EDA_Insights.md` for detailed findings.
 
 ## MySQL and SQL Analysis
@@ -140,17 +143,22 @@ The cleaned dataset was imported into MySQL.
 
 **Table:** `loan_applications`
 
-A total of 20 SQL queries were written and executed to analyse:
+A total of 20 SQL analytical queries were written and executed.
 
-- Application status distribution
-- Contract types
-- Approval and refusal rates
-- Client types
-- Portfolio categories
-- Distribution channels
-- Yield groups
-- Payment types
-- Average financial amounts
+The queries cover:
+
+- Application records and status.
+- Contract types.
+- Approved and refused applications.
+- Client types.
+- Application and credit amounts.
+- Annuity and down-payment analysis.
+- Product combinations.
+- Payment types.
+- Seller industries.
+- Approval percentages and category comparisons.
+
+The SQL Query Explorer in the Streamlit dashboard was also tested, and all 20 predefined queries executed successfully.
 
 See the following files:
 
@@ -160,58 +168,98 @@ See the following files:
 
 ## Streamlit Dashboard
 
-An interactive dashboard was developed using Streamlit and Plotly.
+An interactive dashboard was developed using Streamlit and Plotly, with data retrieved from the MySQL database.
 
 ### Dashboard features
 
-- Total application KPI
-- Approved application KPI
-- Refused application KPI
-- Overall approval rate
-- Application status charts
-- Loan type distribution
-- Client type distribution
-- Approval rate by loan type
-- Approval rate by client type
-- Application status by loan type
-- Average application amount analysis
-- Average credit amount analysis
+**Application overview and KPIs**
+- Total applications.
+- Approved applications.
+- Refused applications.
+- Overall approval rate.
+- Financial summary indicators.
+
+**Application analysis**
+- Application status distribution.
+- Loan type distribution.
+- Client type distribution.
+- Approval rate by loan type.
+- Approval rate by client type.
+- Application status by loan type.
+- Application amount analysis.
+- Credit amount analysis.
+
+**Customer demographic and employment analysis**
+- Age analysis.
+- Income analysis.
+- Education analysis.
+- Occupation analysis.
+- Employment analysis.
+
+The dashboard checks for the required columns. These analyses display availability messages because the corresponding demographic and employment fields are not present in the supplied 36-column dataset.
+
+**Repayment difficulty and high-risk analysis**
+- Displays a data-availability warning when a verified repayment/default indicator is missing.
+- Shows application refusal patterns by loan type.
+- Distinguishes refused applications from actual repayment defaults.
+
+The refusal analysis describes historical application decisions. It must not be interpreted as a measure of repayment failure or actual customer default risk.
+
+**SQL Query Explorer**
+- Provides 20 predefined SQL analytical queries.
+- Allows users to select and execute queries.
+- Displays query results in the dashboard.
+- Supports inspection of SQL queries and result tables.
+- Provides CSV export for query results.
 
 ### Interactive filters
+
+The dashboard includes:
 
 1. Loan Type
 2. Client Type
 3. Application Status
 
-The dashboard retrieves data from the MySQL database and updates its results based on the selected filters.
+The results update according to the selected filters.
+
+### Dashboard testing
+
+The following checks were performed:
+
+- MySQL connection verified successfully.
+- Dashboard launched successfully.
+- Dashboard sections, charts and KPI displays reviewed.
+- Sidebar filters tested.
+- Demographic and employment data-availability messages displayed.
+- Repayment/default data limitation displayed.
+- Application refusal analysis displayed.
+- All 20 SQL Query Explorer queries executed successfully.
 
 ## Running the Dashboard
 
 ### Prerequisites
 
-- Python 3.10 or compatible Python version
-- MySQL Server
-- Visual Studio Code or another Python editor
+- Python 3.10 or a compatible Python version.
+- MySQL Server.
+- Visual Studio Code or another Python editor.
 
 ### Step 1: Open the project folder
 
 Open the `Credit_Risk_Analysis` project folder in VS Code.
 
-### Step 2: Activate the virtual environment
-
-In the VS Code terminal, navigate to the app folder:
+### Step 2: Navigate to the app directory
 
 ```powershell
 cd app
 ```
 
-Activate the virtual environment:
+### Step 3: Activate the virtual environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install required packages
+### Step 4: Install required packages
 
 If setting up the environment for the first time:
 
@@ -219,7 +267,7 @@ If setting up the environment for the first time:
 python -m pip install streamlit pandas plotly sqlalchemy mysql-connector-python
 ```
 
-### Step 4: Configure MySQL credentials
+### Step 5: Configure MySQL credentials
 
 Create the file:
 
@@ -237,13 +285,13 @@ database = "credit_risk_analysis"
 
 Replace the placeholder with your own local MySQL password.
 
-**Security:** Never upload `secrets.toml` or real database passwords to GitHub.
+**Security:** Never upload `secrets.toml` or real database credentials to GitHub.
 
-### Step 5: Start MySQL Server
+### Step 6: Start MySQL Server
 
 Ensure your local MySQL server is running and the `credit_risk_analysis` database and `loan_applications` table are available.
 
-### Step 6: Run Streamlit
+### Step 7: Run Streamlit
 
 From the `app` directory, execute:
 
@@ -262,29 +310,34 @@ The dashboard should open in your browser at:
 - Approval rates varied across distribution channels.
 - Repeater clients had higher average application and credit amounts.
 - Financial variables showed strong positive correlations.
+- Refused applications showed different financial and categorical patterns from approved applications.
 
-These observations are descriptive and do not establish causal relationships.
+These observations are descriptive. They do not establish causal relationships or prove actual repayment risk.
 
 ## Project Limitations
 
-- Application outcomes do not represent actual loan repayment or default.
+- The application status field represents historical application decisions, not actual loan repayment or default outcomes.
+- The dataset does not contain the required age, income, education, occupation and employment fields for the requested demographic analysis.
+- A verified repayment/default indicator is unavailable, so repayment difficulty percentages and actual default-risk segments cannot be calculated.
 - CSV and JSON row alignment was assumed based on matching indexes.
 - Some categories have small sample sizes.
-- XNA values require cautious interpretation.
-- Potential outliers were retained for analysis.
+- XNA and other special category codes require cautious interpretation.
+- Potential outliers were retained because extreme financial values are not necessarily erroneous.
 - Correlation does not imply causation.
+- Findings should not automatically be generalised beyond the supplied dataset.
 
 ## Future Improvements
 
 - Obtain verified repayment and default information.
-- Explore predictive modelling when a suitable target variable is available.
-- Improve data validation and source-level record matching.
-- Add further dashboard analysis and monitoring features.
+- Integrate suitable customer-level demographic and financial data when reliable matching identifiers are available.
+- Explore predictive modelling only when an appropriate and verified target variable is available.
+- Improve source-level data validation and record matching.
+- Extend dashboard analysis when additional relevant data becomes available.
 
 ## Conclusion
 
-This project demonstrates a practical data analytics workflow combining Python, Pandas, EDA, MySQL, SQL and Streamlit.
+This project demonstrates an end-to-end data analytics workflow combining Python, Pandas, NumPy, EDA, MySQL, SQL and Streamlit.
 
-It transforms raw loan application data into a cleaned dataset, extracts analytical findings and presents them through an interactive dashboard.
+It transforms the supplied loan application data into a cleaned dataset, extracts analytical findings through Python and 20 SQL queries, and presents the results through an interactive MySQL-connected dashboard.
 
-The project provides a foundation for further credit-risk research using verified repayment information.
+The project provides a foundation for further credit-risk research using verified customer information and repayment outcomes.
