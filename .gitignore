@@ -1,0 +1,26 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Private database credentials
+app/.streamlit/secrets.toml
+
+# Environment files
+.env
+.env.*
+
+# GUVI-provided datasets - keep local
+data/raw/*
+data/processed/*
+
+# Local VS Code settings
+.vscode/
+
+*_backup.ipynb
