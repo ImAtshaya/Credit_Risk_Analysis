@@ -24,3 +24,8 @@ data/processed/*
 .vscode/
 
 *_backup.ipynb
+
+# Temporary EDA notebook backups
+notebooks/02_eda_final.ipynb
+notebooks/02_eda_recovery_20261229.ipynb
+notebooks/.~02_eda.ipynb
