@@ -76,7 +76,7 @@ ORDER BY average_annuity_amount DESC;
 
 
 -- ============================================
--- JOIN-BASED QUERIES
+-- FILTERING AND GROUPING QUERIES
 -- ============================================
 
 -- Query 11: Applications with credit amount greater than 500,000
