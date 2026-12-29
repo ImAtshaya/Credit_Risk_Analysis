@@ -264,3 +264,37 @@ The analysis also identified potential outliers and strong correlations among fi
 These findings provide a foundation for SQL-based analysis and the interactive Streamlit dashboard developed as part of this Credit Risk Analysis project.
 
 However, actual repayment behaviour, customer demographic patterns and loan default risk cannot be evaluated using the supplied application dataset alone. Further analysis would require verified repayment outcomes and suitable customer-level information.
+
+## Additional Analysis: Application Segment Refusal Patterns
+
+To further understand application decisions, refusal rates were calculated across five available categorical variables: client type, contract type, portfolio, channel type and yield group.
+
+The decision-based refusal rate was calculated using only approved and refused applications. Canceled and unused-offer applications were excluded from the denominator.
+
+### Key Findings
+
+1. **Client Type:** Repeater applications had a 28.12% refusal rate, compared with 13.35% for refreshed clients and 4.35% for new clients.
+
+2. **Contract Type:** Cash loans had a 34.72% refusal rate, while revolving loans had 33.82%. Consumer loans had a lower refusal rate of 10.90%.
+
+3. **Portfolio:** Cards and cash portfolios recorded refusal rates of 32.40% and 30.75%, respectively. POS recorded 9.39%. The XNA category was excluded from meaningful portfolio comparisons because it represents an unknown category.
+
+4. **Channel Type:** Corporate sales recorded the highest refusal rate at 58.52% among the listed channels, based on 270 decided applications. AP+ recorded 41.53%, while Stone recorded 10.05%. Smaller groups should be interpreted cautiously.
+
+5. **Yield Group:** Low-action and low-normal groups recorded refusal rates of 21.53% and 20.87%. Middle and high groups recorded 15.16% and 14.93%, respectively. XNA was treated as an unknown category.
+
+### Interpretation
+
+The results indicate that application decisions vary across client, contract, portfolio, channel and yield categories. These differences provide useful descriptive insights for understanding the application approval process.
+
+However, these relationships do not establish causation and should not be interpreted as verified customer default or repayment risk.
+
+### Data Limitations
+
+- The dataset does not contain age, income, education or occupation attributes. Demographic analysis and related dashboard filters are therefore unavailable.
+- No verified loan repayment or default outcome is provided.
+- Application status represents the application decision, not the customer's eventual repayment behaviour.
+- Unknown categories such as XNA should not be treated as meaningful risk segments.
+- Small sample groups may produce unstable percentages.
+
+**Conclusion:** This additional analysis strengthens the application-decision analysis while keeping the project's conclusions within the limits of the available dataset. The project is an application analytics solution, not a validated credit-default prediction model.
